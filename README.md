@@ -56,7 +56,7 @@ cd beauty-bliss/backend
 cp .env.example .env
 # Set JWT_SECRET to a long random string in backend/.env
 npm install
-npm run dev:memory       # starts in-memory MongoDB, auto-seeds data, runs API on :5000
+npm run dev:memory       # starts in-memory MongoDB, auto-seeds data, runs API on :5001
 ```
 
 In a second terminal:
@@ -65,7 +65,7 @@ In a second terminal:
 cd beauty-bliss/frontend
 cp .env.example .env
 npm install
-npm run dev              # Vite dev server on :5173 (proxies /api to :5000)
+npm run dev              # Vite dev server on :5173 (proxies /api to :5001)
 ```
 
 Open **http://localhost:5173**.
@@ -97,7 +97,7 @@ Sample coupons: `BLISS10` (10% off above ₹499, max ₹500), `GLOW20` (20% off 
 
 - **Cloudinary**: set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` in `backend/.env` to enable admin image uploads. If unset, uploads fall back to the provided image URLs so the app still works.
 - **Razorpay (test mode)**: set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `backend/.env`. The publishable key is served safely from `GET /api/payments/config`; the secret never reaches the browser. Without keys, COD checkout works normally and the UI clearly indicates Razorpay is not configured.
-- **Google Sign-In**: create an OAuth 2.0 **Web application** client in Google Cloud Console → APIs & Services → Credentials. Add `http://localhost:5000/auth/google/callback` to **Authorized redirect URIs** (and `http://localhost:5173` to **Authorized JavaScript origins** if using the embedded GSI button). Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (server-side only; PKCE is used when omitted) and `GOOGLE_CALLBACK_URL` in `backend/.env`. The app uses the OAuth redirect flow with `state` + PKCE validation, verifies the Google ID token server-side, links existing accounts by verified email, and creates cart/wishlist records for new Google users. If the OAuth consent screen is in *Testing*, add your Google account under **Test users**.
+- **Google Sign-In**: create an OAuth 2.0 **Web application** client in Google Cloud Console → APIs & Services → Credentials. Add `http://localhost:5001/auth/google/callback` to **Authorized redirect URIs** (and `http://localhost:5173` to **Authorized JavaScript origins** if using the embedded GSI button). Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (server-side only; PKCE is used when omitted) and `GOOGLE_CALLBACK_URL` in `backend/.env`. The app uses the OAuth redirect flow with `state` + PKCE validation, verifies the Google ID token server-side, links existing accounts by verified email, and creates cart/wishlist records for new Google users. If the OAuth consent screen is in *Testing*, add your Google account under **Test users**.
 - **Email (SMTP)**: set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` to send password reset emails. In development, the reset token is also returned by `POST /api/auth/forgot-password` for easy testing.
 
 No API keys are stored in frontend code or `frontend/.env`; only `VITE_API_URL` and the optional `VITE_API_PROXY` are used.
